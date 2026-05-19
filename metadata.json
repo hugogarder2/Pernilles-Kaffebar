@@ -1,0 +1,8 @@
+{
+  "name": "Murerfirma Banh & Banh",
+  "description": "En personlig og gennemsigtig murerhjemmeside med fokus på kvalitetshåndværk, faste priser og ægte kundeanmeldelser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
