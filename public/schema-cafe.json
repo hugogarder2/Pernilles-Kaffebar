@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Cafe",
+  "name": "Pernille's Kaffebar",
+  "image": "https://pernilleskaffebar.dk/cafe_hero_bg.png",
+  "@id": "https://pernilleskaffebar.dk/#cafe",
+  "url": "https://pernilleskaffebar.dk/",
+  "telephone": "+4538193804",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jyllingevej 16",
+    "addressLocality": "Vanløse",
+    "postalCode": "2720",
+    "addressCountry": "DK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 55.69174,
+    "longitude": 12.46468
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "06:00",
+    "closes": "14:00"
+  },
+  "sameAs": [
+    "https://www.facebook.com",
+    "https://www.instagram.com"
+  ],
+  "menu": "https://pernilleskaffebar.dk/menu",
+  "servesCuisine": ["Coffee", "Danish", "Smørrebrød"]
+}

@@ -2,14 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import { 
-  Hammer, 
+  Coffee, 
   MapPin, 
-  ShieldCheck, 
   Clock, 
-  Euro, 
   ChevronRight, 
   Star, 
-  Award, 
+  Heart,
   CheckCircle2, 
   Menu, 
   X,
@@ -17,7 +15,10 @@ import {
   Mail,
   Instagram,
   Facebook,
-  Navigation
+  Navigation,
+  UtensilsCrossed,
+  Wifi,
+  Award
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { 
@@ -46,8 +47,8 @@ const Hero = () => (
   <section className="relative h-screen-safe flex items-center justify-center overflow-hidden" aria-label="Velkommen">
     <div className="absolute inset-0">
       <img 
-        src="/hero_bg_1779033696656.png" 
-        alt="Professionelt murerarbejde: facade i røde mursten på moderne villa i Storkøbenhavn" 
+        src="/cafe_hero_bg.png" 
+        alt="Pernille's Kaffebar hyggelig indretning med træborde og kaffebrygger" 
         className="w-full h-full object-cover"
         referrerPolicy="no-referrer"
         crossOrigin="anonymous"
@@ -55,7 +56,7 @@ const Hero = () => (
         width={1920}
         height={1080}
       />
-      <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
+      <div className="absolute inset-0 bg-stone/50" aria-hidden="true" />
     </div>
     
     <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
@@ -66,25 +67,29 @@ const Hero = () => (
       >
         <div className="flex flex-col items-center mb-8">
           <div className="bg-white/95 backdrop-blur-md p-6 rounded-none shadow-2xl mb-6 border border-white/20">
-            <img src="/company_logo.png" alt="Banh & Banh logo" className="h-16 md:h-24 w-auto object-contain" />
+            <img src="/company_logo.png" alt="Pernille's Kaffebar logo" className="h-16 md:h-24 w-auto object-contain" />
           </div>
-          <Badge variant="outline" className="text-white border-white/30 px-4 py-1 text-sm tracking-widest uppercase font-mono bg-black/20 backdrop-blur-sm">
-            Etableret 2018 — Banh & Banh
+          <Badge variant="outline" className="text-white border-clay-accent/50 px-4 py-1 text-sm tracking-widest uppercase font-mono bg-stone/40 backdrop-blur-sm">
+            Din Lokale Kaffebar & Smørrebrødshus i Islev
           </Badge>
         </div>
-        <h1 className="text-5xl md:text-8xl text-white mb-8 leading-[1.1]">
-          Vi bygger for <span className="italic font-serif">generationer</span>
+        <h1 className="text-5xl md:text-8xl text-white mb-8 leading-[1.1] font-serif">
+          Pernille's <span className="italic text-clay-accent">Kaffebar</span>
         </h1>
-        <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto font-light">
-          Professionelt murerarbejde til private og erhverv i Storkøbenhavn. Gennemsigtige priser og urokkelig kvalitet.
+        <p className="text-xl md:text-2xl text-white/95 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+          Nyd fantastisk kaffe og lækkert smørrebrød på Jyllingevej 16. Perfekt til din morgenkaffe og frokostpause.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-          <Button size="lg" className="bg-white text-black hover:bg-white/90 text-lg px-10 h-14 min-w-[44px] min-h-[44px] rounded-none transition-all hover:tracking-widest capitalize">
-            Få et uforpligtende tilbud
-          </Button>
-          <Button variant="outline" size="lg" className="text-white border-white/30 hover:bg-white/10 text-lg px-10 h-14 min-w-[44px] min-h-[44px] rounded-none">
-            Se vores arbejde
-          </Button>
+          <Link to="/menu">
+            <Button id="hero-menu-btn" size="lg" className="bg-clay-accent text-stone hover:bg-clay-accent/90 text-lg px-10 h-14 min-w-[44px] min-h-[44px] rounded-none transition-all hover:tracking-widest uppercase tracking-wider font-semibold">
+              Se Menu
+            </Button>
+          </Link>
+          <Link to="/kontakt">
+            <Button id="hero-find-btn" variant="outline" size="lg" className="text-white border-white/30 hover:bg-white/10 text-lg px-10 h-14 min-w-[44px] min-h-[44px] rounded-none uppercase tracking-wider">
+              Find Os
+            </Button>
+          </Link>
         </div>
       </motion.div>
     </div>
@@ -92,14 +97,14 @@ const Hero = () => (
 );
 
 const TrustMetrics = () => (
-  <section className="py-24 bg-sand border-y border-stone/10" aria-label="Nøgletal og garantier">
+  <section className="py-24 bg-sand border-y border-stone/10" aria-label="Café fordele og værdier">
     <div className="container mx-auto px-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-stone" role="list">
         {[
-          { icon: <ShieldCheck className="w-8 h-8 clay-accent" aria-hidden="true" />, label: "Byg Garanti", sub: "Din sikkerhed" },
-          { icon: <Star className="w-8 h-8 clay-accent" aria-hidden="true" />, label: "4.9/5 Trustpilot", sub: "Baseret på 250+ anmeldelser" },
-          { icon: <Award className="w-8 h-8 clay-accent" aria-hidden="true" />, label: "Årets Murer", sub: "Nomineret 2023" },
-          { icon: <Clock className="w-8 h-8 clay-accent" aria-hidden="true" />, label: "15+ års erfaring", sub: "Mester i faget" }
+          { icon: <Star className="w-8 h-8 clay-accent" aria-hidden="true" />, label: "5.0 på Google", sub: "Elsket af vores gæster" },
+          { icon: <Coffee className="w-8 h-8 clay-accent" aria-hidden="true" />, label: "Friskbrygget Kaffe", sub: "Nøje udvalgte bønner" },
+          { icon: <UtensilsCrossed className="w-8 h-8 clay-accent" aria-hidden="true" />, label: "Frisk Smørrebrød", sub: "Håndlavet hver dag" },
+          { icon: <Wifi className="w-8 h-8 clay-accent" aria-hidden="true" />, label: "Gratis WiFi", sub: "Perfekt til arbejde & møder" }
         ].map((item, i) => (
           <div key={i} className="text-center" role="listitem">
             <div className="flex justify-center mb-4">{item.icon}</div>
@@ -112,19 +117,22 @@ const TrustMetrics = () => (
   </section>
 );
 
-const ReferenceProjects = () => (
-  <section className="py-32 bg-white">
+const PopularFavorites = () => (
+  <section className="py-32 bg-white" aria-label="Populære Favoritter">
     <div className="container mx-auto px-4 text-stone">
       <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
         <div className="max-w-2xl">
-          <h2 className="text-4xl md:text-6xl mb-6 font-serif">Bevis kvaliteten, <span className="italic">påstå den ikke</span></h2>
+          <Badge variant="outline" className="mb-4 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">
+            Det, vi er bedst til
+          </Badge>
+          <h2 className="text-4xl md:text-6xl mb-6 font-serif">Populære <span className="italic">Favoritter</span></h2>
           <p className="text-lg text-stone/70">
-            Vi gemmer os ikke bag vage løfter. Her er nogle af de projekter, vi er mest stolte af at have udført.
+            Friskbrygget kaffe og lækkert smørrebrød – lavet med kærlighed hver dag.
           </p>
         </div>
-        <Link to="/projekter">
-          <Button variant="link" className="text-lg uppercase tracking-widest gap-2 clay-accent">
-            Se alle projekter <ChevronRight className="w-4 h-4" />
+        <Link to="/menu">
+          <Button id="view-full-menu-btn" variant="link" className="text-lg uppercase tracking-widest gap-2 clay-accent hover:text-stone transition-colors">
+            Se Fuld Menu <ChevronRight className="w-4 h-4" />
           </Button>
         </Link>
       </div>
@@ -132,97 +140,122 @@ const ReferenceProjects = () => (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
         {[
           { 
-            title: "Villa Copenhagen", 
-            description: "Totalrenovering af facade og trapper i originale mursten.", 
-            image: "/modern_facade_1779033331313.png",
-            tag: "Facade"
+            title: "Roastbeef", 
+            description: "Med remoulade, tomat og ristet peberrod på rugbrød.", 
+            image: "/smorrebrod_roastbeef.png",
+            tag: "55 kr.",
+            details: "Mørt roastbeef med hjemmerørt remoulade og kraftig peberrod."
           },
           { 
-            title: "Østerbro Lejlighed", 
-            description: "Eksklusivt badeværelse med sildebensfliser og microcement.", 
-            image: "/bathroom_tiles_1779033708112.png",
-            tag: "Badeværelse"
+            title: "Røget Laks", 
+            description: "Med creme cheese, dild og citron på frisk rugbrød.", 
+            image: "/smorrebrod_laks.png",
+            tag: "60 kr.",
+            details: "Delikat røget laks med frisk dild og et friskt strejf af citron."
           },
           { 
-            title: "Moderne Tilbygning", 
-            description: "Opførelse af 60m2 tilbygning i harmoni med hovedhusets arkitektur.", 
-            image: "/outdoor_paving_1779033721786.png",
-            tag: "Tilbygning"
+            title: "Rejer", 
+            description: "Med mayonnaise, dild og citron – en klassiker.", 
+            image: "/smorrebrod_rejer.png",
+            tag: "65 kr.",
+            details: "Friske rejer med hjemmerørt mayonnaise og fransk dild."
           }
         ].map((project, i) => (
           <motion.div 
             key={i}
             whileHover={{ y: -10 }}
-            className="group cursor-pointer"
+            className="group cursor-pointer border border-stone/10 bg-sand/10 p-4"
           >
-            <div className="relative overflow-hidden mb-6 aspect-[4/5]">
+            <div className="relative overflow-hidden mb-6 aspect-[4/3]">
               <img 
                 src={project.image} 
-                alt={`Referenceprojekt: ${project.title} — ${project.description}`} 
+                alt={`${project.title} smørrebrød med lækkert garniture`} 
                 className="w-full h-full object-cover transition-transform duration-500 ease-out scale-105 group-hover:scale-100"
                 referrerPolicy="no-referrer"
                 crossOrigin="anonymous"
                 loading="lazy"
                 width={800}
-                height={1000}
+                height={600}
               />
-              <Badge className="absolute top-6 left-6 rounded-none bg-black/80 backdrop-blur-sm text-white border-none uppercase tracking-widest px-4 py-1">
+              <Badge className="absolute top-4 right-4 rounded-none bg-stone text-clay-accent border-none font-mono text-sm uppercase tracking-widest px-4 py-1.5 font-bold shadow-lg">
                 {project.tag}
               </Badge>
             </div>
-            <h3 className="text-2xl mb-2 font-serif">{project.title}</h3>
-            <p className="text-stone/60 leading-relaxed text-justify-masonry">{project.description}</p>
+            <h3 className="text-2xl mb-2 font-serif font-bold group-hover:text-clay-accent transition-colors">{project.title}</h3>
+            <p className="text-stone/60 leading-relaxed mb-4 text-justify-masonry">{project.description}</p>
+            <p className="text-stone/80 text-xs italic font-light">{project.details}</p>
           </motion.div>
         ))}
+      </div>
+      
+      <div className="mt-16 bg-sand p-8 border border-stone/10 text-center max-w-4xl mx-auto">
+        <h4 className="text-xl font-serif mb-2 font-bold">Bland Din Egen Æske</h4>
+        <p className="text-stone/70 mb-4 max-w-2xl mx-auto text-sm">Vælg dine favoritter! Sammensæt din egen æske med 4-6 stk. smørrebrød til frokost eller selskaber.</p>
+        <div className="text-clay-accent font-mono text-lg font-bold mb-4">Fra 180 kr.</div>
+        <p className="text-xs text-stone/50 italic">Ønsker du en personlig æske? Sig til – vi hjælper dig med at sammensætte den perfekte kombination!</p>
       </div>
     </div>
   </section>
 );
 
 const HistorySection = () => (
-  <section className="py-32 bg-stone text-white overflow-hidden">
+  <section className="py-32 bg-stone text-white overflow-hidden" aria-label="Historie">
     <div className="container mx-auto px-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
         <div className="relative">
           <div className="absolute -top-10 -left-10 w-40 h-40 border border-white/10 z-0" />
           <img 
-            src="/team_brothers_1779033683246.png" 
-            alt="Simon og Christian Banh — Ejerne af firmaet" 
-            className="relative z-10 w-full rounded-none transition-all duration-1000 border border-white/5"
+            src="/images/pernilles_kaffebar/IMG_8766.jpg" 
+            alt="Historisk træskilt på væggen — Danmarks Ældste Kaffebar Siden 1927" 
+            className="relative z-10 w-full rounded-none transition-all duration-1000 border border-white/5 shadow-2xl"
             referrerPolicy="no-referrer"
             crossOrigin="anonymous"
             loading="lazy"
             width={1000}
-            height={800}
+            height={1000}
           />
-          <div className="absolute -bottom-6 -right-6 p-8 bg-clay-accent text-white z-20 hidden md:block">
-            <p className="text-sm uppercase tracking-widest font-mono">Banh & Banh</p>
-            <p className="text-2xl italic font-serif">"Vi lover kun det, vi kan holde."</p>
+          <div className="absolute -bottom-6 -right-6 p-8 bg-clay-accent text-stone z-20 hidden md:block">
+            <p className="text-xs uppercase tracking-widest font-mono text-stone/70 font-semibold">Siden 1927</p>
+            <p className="text-2xl italic font-serif font-bold text-stone">"Danmarks Ældste Kaffebar"</p>
           </div>
         </div>
         
         <div>
+          <Badge variant="outline" className="mb-6 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">
+            Vores Historie
+          </Badge>
           <h2 className="text-4xl md:text-6xl mb-10 leading-tight font-serif">
-            Gennemsigtighed er <span className="italic text-clay-accent">vores grundsten</span>
+            Danmarks ældste <span className="italic text-clay-accent">kaffebar siden 1927</span>
           </h2>
-          <p className="text-xl text-white/70 mb-8 leading-relaxed font-light">
-            Vi er Simon og Christian Banh – to brødre med en fælles passion for det gode håndværk. Efter 10 år som ansatte i store firmaer, besluttede vi at starte Banh & Banh for at bringe stoltheden og den personlige kontakt tilbage til murerfaget.
+          <p className="text-lg text-white/70 mb-8 leading-relaxed font-light font-sans">
+            Pernille's Kaffebar er stolte af at bære titlen som Danmarks ældste fungerende kaffebar. Siden 1927 har vi budt gæster velkommen i de hyggelige rammer på Jyllingevej.
           </p>
-          <div className="space-y-6 mb-12">
-            {[
-              "Ingen skjulte gebyrer – altid fast pris eller kendt timepris.",
-              "Vi rydder op efter os selv – hver dag.",
-              "Direkte kontakt til mester gennem hele forløbet."
-            ].map((text, i) => (
-              <div key={i} className="flex items-center gap-4">
-                <CheckCircle2 className="w-6 h-6 text-clay-accent" />
-                <span className="text-lg text-white/80">{text}</span>
+          <p className="text-lg text-white/70 mb-8 leading-relaxed font-light font-sans">
+            Gennem årene har vores stamkunder hovedsageligt været lokale håndværkere, der enten lægger vejen forbi hver evig eneste dag, eller når de har opgaver i nærområdet. Vi har den dybe ære af stadig at have loyale kunder, som har trådt over vores dørtærskel i over 60 år!
+          </p>
+          <p className="text-lg text-white/70 mb-8 leading-relaxed font-light font-sans">
+            Kaffebaren har haft flere dedikerede ejere gennem tiden – fra Hansen og Sørensen, til at kaffebaren i dag drives med kærlighed af Pernille. Hver ejer har bragt sin egen historie til stedet, men ånden forbliver den samme: et folkeligt samlingspunkt med god kaffe, frisk smørrebrød og plads til alle.
+          </p>
+          <p className="text-lg text-white/70 mb-8 leading-relaxed font-light font-sans">
+            I dag bruges kaffebaren også flittigt til uformelle møder – uanset om det er med mandskabet før arbejdsdagen starter, eller med kunder over en friskbrygget kop kaffe.
+          </p>
+          <div className="border-t border-white/10 pt-8 mt-8">
+            <h4 className="font-serif text-lg mb-4 text-clay-accent">Praktisk Information</h4>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="bg-white/5 p-4 border border-white/10 text-center">
+                <p className="text-xs text-white/50 uppercase tracking-widest font-mono mb-1 font-bold">Historie</p>
+                <p className="text-2xl font-serif text-clay-accent">Siden 1927</p>
               </div>
-            ))}
+              <div className="bg-white/5 p-4 border border-white/10 text-center">
+                <p className="text-xs text-white/50 uppercase tracking-widest font-mono mb-1 font-bold">Åben</p>
+                <p className="text-2xl font-serif text-clay-accent">Kl. 6 - 14</p>
+              </div>
+              <div className="bg-white/5 p-4 border border-white/10 text-center">
+                <p className="text-xs text-white/50 uppercase tracking-widest font-mono mb-1 font-bold">Dage</p>
+                <p className="text-2xl font-serif text-clay-accent">Man - Fre</p>
+              </div>
+            </div>
           </div>
-          <Button size="lg" className="bg-clay-accent hover:bg-clay-accent/80 text-white px-10 h-14 rounded-none w-full md:w-auto uppercase tracking-widest">
-            Læs hele vores historie
-          </Button>
         </div>
       </div>
     </div>
@@ -230,28 +263,31 @@ const HistorySection = () => (
 );
 
 const PricingTable = () => (
-  <section className="py-32 bg-sand/30">
+  <section className="py-32 bg-sand/30" aria-label="Café kombinationer">
     <div className="container mx-auto px-4 text-stone">
       <div className="text-center max-w-3xl mx-auto mb-20">
-        <h2 className="text-4xl md:text-5xl mb-6 font-serif">Ærlige priser <span className="italic">uden dikkedarer</span></h2>
-        <p className="text-lg text-stone/60 font-light">Vi ved, at prisen betyder noget. Her er vores faste priser på standardopgaver, så du har et sammenligningsgrundlag.</p>
+        <Badge variant="outline" className="mb-4 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">
+          Frokost & morgenmad tilbud
+        </Badge>
+        <h2 className="text-4xl md:text-5xl mb-6 font-serif">Populære <span className="italic">Kombinationer</span></h2>
+        <p className="text-lg text-stone/60 font-light">Vi gør det nemt at nyde vores specialiteter. Her er vores mest populære tilbud til den gode start på dagen eller den hyggelige frokost.</p>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {[
-          { title: "Servicebesøg", price: "795,-", desc: "Mindre reparationer, kig efter fliser, fugeskift.", unit: "inkl. moms / time" },
-          { title: "Badeværelse", price: "fra 85.000,-", desc: "Totalrenovering inkl. VVS og El.", unit: "gennemsnitspris" },
-          { title: "Indkørsel", price: "750,-", desc: "Lægning af fliser/sten inkl. forarbejde.", unit: "pr. m2" }
+          { title: "Morgentilbud", price: "50,-", desc: "1 kop friskbrygget filterkaffe eller americano serveret med en sprød og smørbagt croissant.", unit: "serveres alle åbne timer" },
+          { title: "Frokosttilbud", price: "120,-", desc: "Vælg 2 valgfri stykker traditionelt smørrebrød serveret med en kold sodavand.", unit: "frokost special" },
+          { title: "Bland Din Egen Æske", price: "fra 180,-", desc: "Vælg frit 4 eller 6 stykker af vores frisksmurte smørrebrød i en praktisk æske.", unit: "perfekt til deling" }
         ].map((p, i) => (
-          <Card key={i} className="rounded-none border-stone/10 bg-white hover:shadow-2xl transition-all group overflow-hidden">
+          <Card key={i} className="rounded-none border-stone/10 bg-white hover:shadow-2xl transition-all group overflow-hidden shadow-sm">
             <CardHeader className="text-center pt-10">
-              <CardTitle className="text-xl uppercase tracking-widest mb-4 group-hover:text-clay-accent transition-colors font-sans">{p.title}</CardTitle>
-              <div className="text-4xl font-mono mb-2">{p.price}</div>
-              <p className="text-xs text-stone/40 uppercase tracking-tighter font-mono">{p.unit}</p>
+              <CardTitle className="text-xl uppercase tracking-widest mb-4 group-hover:text-clay-accent transition-colors font-sans font-bold">{p.title}</CardTitle>
+              <div className="text-4xl font-mono mb-2 font-bold text-stone">{p.price}</div>
+              <p className="text-xs text-clay-accent uppercase tracking-tighter font-mono font-semibold">{p.unit}</p>
             </CardHeader>
             <CardContent className="text-center pb-10">
               <Separator className="my-6 mx-auto w-12 bg-stone/10" />
-              <p className="text-stone/60 px-6 font-light">{p.desc}</p>
+              <p className="text-stone/60 px-6 font-light text-sm leading-relaxed">{p.desc}</p>
             </CardContent>
           </Card>
         ))}
@@ -260,18 +296,178 @@ const PricingTable = () => (
   </section>
 );
 
-const ServicesList = () => (
-  <section className="py-32 bg-white">
+const MenuCategoryList = () => (
+  <section className="py-32 bg-white" aria-label="Menukort">
     <div className="container mx-auto px-4 text-stone">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
         <div>
-          <h2 className="text-5xl mb-12 font-serif">Hvad vi gør <span className="italic">allerbedst</span></h2>
+          <Badge variant="outline" className="mb-4 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">
+            Menu
+          </Badge>
+          <h2 className="text-5xl mb-12 font-serif">Kaffe, Smørrebrød <span className="italic">& bagværk</span></h2>
           <div className="space-y-4">
             {[
-              { title: "Facade & Murværk", desc: "Omfugning, reparation af sætningsskader og afrensning." },
-              { title: "Badeværelser", desc: "Fra de små flisereparationer til den helt store drøm." },
-              { title: "Flise & Belægning", desc: "Indkørsler, terrasser og præcisionsarbejde indendørs." },
-              { title: "Totalrenovering", desc: "Vi koordinerer hele dit projekt fra start til slut." }
+              { 
+                title: "Kaffedrikke", 
+                desc: (
+                  <ul className="space-y-4">
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Friskbrygget kaffe</span>
+                        <p className="text-xs text-stone/50">Klassisk filterkaffe brygget med omhu</p>
+                      </div>
+                      <span className="font-mono font-semibold">25 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Latte</span>
+                        <p className="text-xs text-stone/50">Klassisk espresso med varm, cremet mælk</p>
+                      </div>
+                      <span className="font-mono font-semibold">35 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Cappuccino</span>
+                        <p className="text-xs text-stone/50">Kraftig espresso med tykt, cremet mælkeskum</p>
+                      </div>
+                      <span className="font-mono font-semibold">30 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Americano</span>
+                        <p className="text-xs text-stone/50">Dobbelt espresso forlænget med varmt vand</p>
+                      </div>
+                      <span className="font-mono font-semibold">25 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center pb-2">
+                      <div>
+                        <span className="font-bold">Kakao</span>
+                        <p className="text-xs text-stone/50">Varm chokolade serveret med koldt flødeskum</p>
+                      </div>
+                      <span className="font-mono font-semibold">30 kr.</span>
+                    </li>
+                  </ul>
+                )
+              },
+              { 
+                title: "Andre Drikke", 
+                desc: (
+                  <ul className="space-y-4">
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Chai Latte</span>
+                        <p className="text-xs text-stone/50">Krydret te-ekstrakt med varm mælk</p>
+                      </div>
+                      <span className="font-mono font-semibold">35 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Te</span>
+                        <p className="text-xs text-stone/50">Sort, grøn eller mild urtete - spørg i baren</p>
+                      </div>
+                      <span className="font-mono font-semibold">25 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center pb-2">
+                      <div>
+                        <span className="font-bold">Sodavand</span>
+                        <p className="text-xs text-stone/50">Cola, Faxe Kondi, Fanta eller Sprite</p>
+                      </div>
+                      <span className="font-mono font-semibold">20 kr.</span>
+                    </li>
+                  </ul>
+                )
+              },
+              { 
+                title: "Smørrebrød (Vores Specialitet)", 
+                desc: (
+                  <ul className="space-y-4">
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Roastbeef</span>
+                        <p className="text-xs text-stone/50">Med remoulade, tomat og ristet peberrod på rugbrød</p>
+                      </div>
+                      <span className="font-mono font-semibold">55 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Fiskefilet med remoulade</span>
+                        <p className="text-xs text-stone/50">Sprødstegt fiskefilet med klassisk remoulade, citron og karse på rugbrød</p>
+                      </div>
+                      <span className="font-mono font-semibold">55 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Fiskefilet med rejer</span>
+                        <p className="text-xs text-stone/50">Luksus version med sprødstegt fiskefilet, håndpillede rejer, mayonnaise, citron og karse</p>
+                      </div>
+                      <span className="font-mono font-semibold">65 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Lune frikadeller</span>
+                        <p className="text-xs text-stone/50">Hjemmelavede varme frikadeller med rødkål og surt på rugbrød</p>
+                      </div>
+                      <span className="font-mono font-semibold">50 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Røget laks</span>
+                        <p className="text-xs text-stone/50">Med creme cheese, frisk dild og citron</p>
+                      </div>
+                      <span className="font-mono font-semibold">60 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Rejer</span>
+                        <p className="text-xs text-stone/50">Håndpillede rejer med mayonnaise, dild og citron</p>
+                      </div>
+                      <span className="font-mono font-semibold">65 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Æg og rejer</span>
+                        <p className="text-xs text-stone/50">Klassisk kombination med mayonnaise og purløg</p>
+                      </div>
+                      <span className="font-mono font-semibold">55 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center pb-2">
+                      <div>
+                        <span className="font-bold">Leverpostej</span>
+                        <p className="text-xs text-stone/50">Med sprød bacon og syltede agurker på rugbrød</p>
+                      </div>
+                      <span className="font-mono font-semibold">45 kr.</span>
+                    </li>
+                  </ul>
+                )
+              },
+              { 
+                title: "Søde Sager", 
+                desc: (
+                  <ul className="space-y-4">
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Kage</span>
+                        <p className="text-xs text-stone/50">Friskbagt kage hver dag – spørg personalet efter udvalget</p>
+                      </div>
+                      <span className="font-mono font-semibold">40 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center border-b border-stone/5 pb-2">
+                      <div>
+                        <span className="font-bold">Croissant</span>
+                        <p className="text-xs text-stone/50">Sprød butterdejs-croissant bagt med rent smør</p>
+                      </div>
+                      <span className="font-mono font-semibold">25 kr.</span>
+                    </li>
+                    <li className="flex justify-between items-center pb-2">
+                      <div>
+                        <span className="font-bold">Kanel Snegle</span>
+                        <p className="text-xs text-stone/50">Varme og bløde kanelsnegle med hvid glasur</p>
+                      </div>
+                      <span className="font-mono font-semibold">20 kr.</span>
+                    </li>
+                  </ul>
+                )
+              }
             ].map((s, i) => (
               <Accordion type="single" collapsible key={i} className="w-full">
                 <AccordionItem value={`item-${i}`} className="border-b border-stone/10 first:border-t-0 p-0">
@@ -279,23 +475,25 @@ const ServicesList = () => (
                     {s.title}
                   </AccordionTrigger>
                   <AccordionContent className="text-lg text-stone/60 pb-8 leading-relaxed font-light">
-                    {s.desc} <br />
-                    <Link to={`/services`} className="inline-block mt-4 text-sm uppercase tracking-widest underline underline-offset-8 clay-accent font-medium">Læs mere her</Link>
+                    {s.desc}
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
             ))}
           </div>
+          <div className="mt-8 text-xs text-stone/40 italic font-mono text-center md:text-left">
+            * Alle priser er angivet i DKK. Smørrebrød smøres frisk hver dag.
+          </div>
         </div>
         
         <div className="grid grid-cols-2 gap-6">
           <div className="space-y-6">
-            <img src="/modern_facade_1779033331313.png" className="w-full h-[300px] object-cover" alt="Murerarbejde detalje" referrerPolicy="no-referrer" crossOrigin="anonymous" loading="lazy" />
-            <img src="/outdoor_paving_1779033721786.png" className="w-full h-[200px] object-cover" alt="Fliselægning" referrerPolicy="no-referrer" crossOrigin="anonymous" loading="lazy" />
+            <img src="/images/pernilles_kaffebar/IMG_8777.jpg" className="w-full h-[300px] object-cover border border-stone/10 shadow-md hover:scale-[1.02] transition-all duration-300" alt="Sprødstegt fiskefilet smørrebrød" referrerPolicy="no-referrer" crossOrigin="anonymous" loading="lazy" />
+            <img src="/images/pernilles_kaffebar/IMG_8758.jpg" className="w-full h-[200px] object-cover border border-stone/10 shadow-md hover:scale-[1.02] transition-all duration-300" alt="Lune frikadeller i kaffebaren" referrerPolicy="no-referrer" crossOrigin="anonymous" loading="lazy" />
           </div>
           <div className="space-y-6 mt-12">
-            <img src="/bathroom_tiles_1779033708112.png" className="w-full h-[200px] object-cover" alt="Badeværelse fliser" referrerPolicy="no-referrer" crossOrigin="anonymous" loading="lazy" />
-            <img src="/masonry_details_1779033315706.png" className="w-full h-[400px] object-cover" alt="Murer værktøj" referrerPolicy="no-referrer" crossOrigin="anonymous" loading="lazy" />
+            <img src="/images/pernilles_kaffebar/IMG_8790.jpg" className="w-full h-[200px] object-cover border border-stone/10 shadow-md hover:scale-[1.02] transition-all duration-300" alt="Luksus fiskefilet med rejer smørrebrød" referrerPolicy="no-referrer" crossOrigin="anonymous" loading="lazy" />
+            <img src="/images/pernilles_kaffebar/IMG_8745.jpg" className="w-full h-[400px] object-cover border border-stone/10 shadow-md hover:scale-[1.02] transition-all duration-300" alt="Pernille's Kaffebar facade skilt" referrerPolicy="no-referrer" crossOrigin="anonymous" loading="lazy" />
           </div>
         </div>
       </div>
@@ -304,11 +502,15 @@ const ServicesList = () => (
 );
 
 const AreasCovered = () => (
-  <section className="py-24 bg-stone text-white/90" aria-label="Dækningsområder">
+  <section className="py-24 bg-stone text-white/90" aria-label="Lokalområde">
     <div className="container mx-auto px-4 text-center">
-      <h2 className="text-4xl mb-12 font-serif">Vi dækker hele <span className="italic text-clay-accent">Storkøbenhavn</span></h2>
+      <Badge variant="outline" className="mb-4 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">
+        Lokalt i Islev
+      </Badge>
+      <h2 className="text-4xl mb-12 font-serif">Vi byder gæster velkommen fra hele <span className="italic text-clay-accent">området</span></h2>
+      <p className="text-sm text-white/50 max-w-xl mx-auto mb-10 font-light">Besøg kaffebaren på Jyllingevej 16. Vi har mange glade stamgæster fra omegnen:</p>
       <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 max-w-4xl mx-auto">
-        {["København K", "Østerbro", "Nørrebro", "Vesterbro", "Frederiksberg", "Valby", "Hellerup", "Gentofte", "Amager", "Hvidovre", "Rødovre", "Herlev"].map((area, i) => (
+        {["Islev", "Vanløse", "Rødovre", "Herlev", "Brønshøj", "Husum", "København", "Frederiksberg"].map((area, i) => (
           <Link key={i} to={`/kontakt`} className="text-lg hover:text-clay-accent transition-colors font-mono">
             {area} <span className="text-white/20 ml-2">/</span>
           </Link>
@@ -318,59 +520,61 @@ const AreasCovered = () => (
   </section>
 );
 
-// --- NEW: Testimonials Section (Key insight #6 — Kundeanmeldelser) ---
-
 const Testimonials = () => (
-  <section className="py-32 bg-sand/50" aria-label="Kundeanmeldelser">
+  <section className="py-32 bg-sand/50" aria-label="Gæstebog">
     <div className="container mx-auto px-4 text-stone">
       <div className="text-center max-w-3xl mx-auto mb-20">
         <Badge variant="outline" className="mb-6 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">
-          250+ anmeldelser på Trustpilot
+          Anmeldelser
         </Badge>
-        <h2 className="text-4xl md:text-6xl mb-6 font-serif">Det siger vores <span className="italic">kunder</span></h2>
+        <h2 className="text-4xl md:text-6xl mb-6 font-serif">Hvad vores <span className="italic">gæster siger</span></h2>
         <p className="text-lg text-stone/60 font-light">
-          Vi lader vores arbejde tale for sig selv — og vores kunder gør det samme.
+          Hyggelig atmosfære og glad service – anmeldelser fra vores kaffebar.
         </p>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {[
           {
-            name: "Maria & Thomas Jensen",
-            location: "Østerbro",
-            project: "Totalrenovering af badeværelse",
-            quote: "Fra start til slut var kommunikationen i top. Simon kom personligt forbi til opmåling, og prisen holdt præcis som aftalt. Vores badeværelse er blevet en drøm — og de ryddede endda op efter sig selv hver eneste dag.",
-            stars: 5
+            name: "Mads Clausen",
+            location: "Islev",
+            project: "Google anmeldelse",
+            quote: "Elsker min nye lokale kaffebar! Halv pris af alle de andre og mindst samme kvalitet, hvis ikke bedre!",
+            stars: 5,
+            sub: "Mad: 5/5 | Service: 5/5 | Atmosfære: 5/5"
           },
           {
-            name: "Henrik Møller",
-            location: "Gentofte",
-            project: "Facade omfugning",
-            quote: "Jeg havde fået tilbud fra 4 andre murerfirmaer. Banh & Banh var ikke de billigste, men de var de eneste, der tog sig tid til at forklare præcis hvad der var galt med min facade, og hvorfor. Det skabte tillid. Resultatet er fantastisk.",
-            stars: 5
+            name: "Alex Lysemose",
+            location: "Vanløse",
+            project: "Google anmeldelse",
+            quote: "Fantastisk kaffe, lækkert brød og super god service. Fed vibe!",
+            stars: 5,
+            sub: "Mad: 5/5 | Service: 5/5 | Atmosfære: 5/5"
           },
           {
-            name: "Sofie Andersen",
-            location: "Frederiksberg",
-            project: "Indkørsel i chaussesten",
-            quote: "Christian og hans hold lagde vores nye indkørsel på 3 dage — præcis som lovet. Det er de små detaljer, der imponerer: de beskyttede vores beplantning, og fugerne er helt lige. Vores naboer har allerede spurgt efter deres nummer.",
-            stars: 5
+            name: "Jeppe Nymark",
+            location: "Islev",
+            project: "Google anmeldelse",
+            quote: "Flot café, venligt personale og gode priser! Et af mine absolutte yndlings caféer i Islev.",
+            stars: 5,
+            sub: "Mad: 5/5 | Service: 5/5 | Atmosfære: 5/5"
           }
         ].map((review, i) => (
-          <Card key={i} className="rounded-none border-stone/10 bg-white overflow-hidden">
+          <Card key={i} className="rounded-none border-stone/10 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
             <CardContent className="p-8 md:p-10">
               <div className="flex gap-1 mb-6">
                 {Array.from({ length: review.stars }).map((_, j) => (
                   <Star key={j} className="w-4 h-4 fill-clay-accent text-clay-accent" aria-hidden="true" />
                 ))}
               </div>
-              <p className="text-stone/70 leading-relaxed mb-8 font-light italic text-lg">
+              <p className="text-stone/75 leading-relaxed mb-8 font-light italic text-lg">
                 "{review.quote}"
               </p>
               <Separator className="mb-6 bg-stone/10" />
               <div>
-                <p className="font-semibold text-stone">{review.name}</p>
-                <p className="text-sm text-stone/50 font-mono">{review.location} — {review.project}</p>
+                <p className="font-bold text-stone">{review.name}</p>
+                <p className="text-xs text-stone/40 font-mono mb-2">{review.location} — {review.project}</p>
+                <p className="text-[10px] font-mono text-clay-accent font-bold uppercase tracking-wider">{review.sub}</p>
               </div>
             </CardContent>
           </Card>
@@ -379,27 +583,28 @@ const Testimonials = () => (
       
       <div className="text-center mt-12">
         <a 
-          href="https://dk.trustpilot.com" 
+          href="https://google.com" 
           target="_blank" 
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm uppercase tracking-widest font-mono clay-accent hover:underline underline-offset-8"
         >
-          Læs alle anmeldelser på Trustpilot <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          Google Reviews 5.0 rating ★
         </a>
       </div>
     </div>
   </section>
 );
 
-// --- NEW: Process Section (Key insight — Sådan arbejder vi) ---
-
-const ProcessSection = () => (
-  <section className="py-32 bg-white" aria-label="Vores arbejdsproces">
+const HowWeWork = () => (
+  <section className="py-32 bg-white" aria-label="Sådan gør vi">
     <div className="container mx-auto px-4 text-stone">
       <div className="max-w-3xl mx-auto text-center mb-20">
-        <h2 className="text-4xl md:text-6xl mb-6 font-serif">Sådan <span className="italic">arbejder vi</span></h2>
+        <Badge variant="outline" className="mb-4 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">
+          Processen
+        </Badge>
+        <h2 className="text-4xl md:text-6xl mb-6 font-serif">Sådan <span className="italic">gør vi</span></h2>
         <p className="text-lg text-stone/60 font-light">
-          Fra første kontakt til færdigt resultat — vi holder dig informeret hele vejen.
+          Kvalitet i hver kop og bid — vores daglige fokus på kaffebaren.
         </p>
       </div>
       
@@ -407,29 +612,29 @@ const ProcessSection = () => (
         {[
           {
             step: "01",
-            title: "Gratis besøg",
-            desc: "Vi kommer ud og ser opgaven an. Ingen forpligtelser, ingen tidsfrister. Vi lytter til dine ønsker og rådgiver ærligt."
+            title: "Nøje udvalgt",
+            desc: "Vi udvælger de bedste kaffebønner og friske råvarer fra anerkendte leverandører for at sikre optimal smag."
           },
           {
             step: "02",
-            title: "Fast tilbud",
-            desc: "Du modtager et detaljeret tilbud med fast pris indenfor 48 timer. Ingen overraskelser, ingen tillæg bagefter."
+            title: "Håndlavet",
+            desc: "Alt vores smørrebrød smøres frisk i løbet af dagen med tradition og sans for detaljen."
           },
           {
             step: "03",
-            title: "Udførelse",
-            desc: "Vi starter til aftalt tid og holder dig løbende opdateret. Vi rydder op efter os selv — hver dag."
+            title: "Hygge",
+            desc: "Vi skaber rammerne for den perfekte pause. Dejlig atmosfære, venlig service og behagelig baggrundsmusik."
           },
           {
             step: "04",
-            title: "Aflevering",
-            desc: "Vi gennemgår resultatet sammen med dig. Du betaler først, når du er 100% tilfreds. 5 års garanti på alt arbejde."
+            title: "Altid frisk",
+            desc: "Nyt bagværk og friskbrygget kaffe hele dagen. Vi lukker først når dagens menukort er afsat kl. 14."
           }
         ].map((item, i) => (
-          <div key={i} className="text-center md:text-left group">
+          <div key={i} className="text-center md:text-left group border-t border-stone/10 pt-6">
             <div className="text-5xl font-mono clay-accent mb-6 font-light">{item.step}</div>
-            <h3 className="text-xl font-serif mb-4">{item.title}</h3>
-            <p className="text-stone/60 font-light leading-relaxed">{item.desc}</p>
+            <h3 className="text-xl font-serif mb-4 font-bold">{item.title}</h3>
+            <p className="text-stone/60 font-light text-sm leading-relaxed">{item.desc}</p>
           </div>
         ))}
       </div>
@@ -437,54 +642,52 @@ const ProcessSection = () => (
   </section>
 );
 
-// --- NEW: BYG Garanti Section (Key insight #5 — Kvalitetsordning) ---
-
-const BygGarantiSection = () => (
-  <section className="py-24 bg-sand border-y border-stone/10" aria-label="BYG Garanti">
+const SmileySection = () => (
+  <section className="py-24 bg-sand border-y border-stone/10" aria-label="Elite Smiley ordning">
     <div className="container mx-auto px-4 text-stone">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
         <div>
           <Badge variant="outline" className="mb-6 uppercase tracking-[0.2em] text-stone/60 border-stone/20 py-1.5 px-4 font-mono text-[10px]">
-            Din sikkerhed
+            Hygiejne & Standard
           </Badge>
-          <h2 className="text-4xl md:text-5xl mb-8 font-serif">Dækket af <span className="italic text-clay-accent">BYG Garanti</span></h2>
+          <h2 className="text-4xl md:text-5xl mb-8 font-serif">Din garanti for <span className="italic text-clay-accent">renlighed</span></h2>
           <p className="text-lg text-stone/70 mb-8 font-light leading-relaxed">
-            Som medlem af BYG Garanti-ordningen er du som kunde beskyttet, hvis der skulle opstå fejl eller mangler i vores arbejde. Det er din forsikring for, at vi står ved det, vi leverer.
+            Hos Pernille's Kaffebar går vi ekstremt meget op i renlighed og korrekt fødevarehåndtering. Vi overholder alle Fødevarestyrelsens retningslinjer for at give dig den bedste og mest trygge smagsoplevelse.
           </p>
           <div className="space-y-4 mb-10">
             {[
-              "Op til 10 års garanti på udført arbejde",
-              "Uvildig tredjepart håndterer eventuelle tvister",
-              "Dækker både materialer og udførelse",
-              "Gælder alle private byggesager"
+              "100% overholdelse af fødevarestandarder",
+              "Daglige egenkontroller i køkkenet",
+              "Friske råvarer leveres under kontrollerede temperaturer",
+              "Glade medarbejdere med hygiejnebevis"
             ].map((text, i) => (
               <div key={i} className="flex items-start gap-4">
                 <CheckCircle2 className="w-5 h-5 text-clay-accent mt-0.5 shrink-0" aria-hidden="true" />
-                <span className="text-stone/80">{text}</span>
+                <span className="text-stone/80 text-sm">{text}</span>
               </div>
             ))}
           </div>
           <a 
-            href="https://www.byggaranti.dk" 
+            href="https://www.foedevarestyrelsen.dk" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm uppercase tracking-widest font-mono clay-accent hover:underline underline-offset-8"
           >
-            Læs mere om BYG Garanti <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            Se Fødevarestyrelsens kontrolrapporter <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
         <div className="relative h-full min-h-[400px] flex items-center justify-center overflow-hidden border border-stone/10">
           <img 
-            src="/masonry_details_1779033315706.png" 
-            alt="Murer der glatter fuger ud" 
+            src="/coffee_beans_bg.png" 
+            alt="Mørke ristede kaffebønner tæt på" 
             className="absolute inset-0 w-full h-full object-cover" 
             loading="lazy"
           />
           <div className="absolute inset-0 bg-stone/60 mix-blend-multiply"></div>
           <div className="relative z-10 bg-white/95 backdrop-blur p-10 md:p-12 text-center max-w-[80%] mx-auto shadow-2xl">
-            <ShieldCheck className="w-16 h-16 clay-accent mx-auto mb-6" aria-hidden="true" />
-            <p className="text-2xl font-serif italic text-stone">Kvalitet du kan stole på</p>
-            <p className="text-xs font-mono text-stone/50 mt-4 uppercase tracking-widest">Medlem siden 2019</p>
+            <Award className="w-16 h-16 clay-accent mx-auto mb-6" aria-hidden="true" />
+            <p className="text-2xl font-serif italic text-stone font-bold">Kvalitet du kan smage</p>
+            <p className="text-xs font-mono text-stone/50 mt-4 uppercase tracking-widest font-bold">Glade Smileys hver gang</p>
           </div>
         </div>
       </div>
@@ -492,18 +695,16 @@ const BygGarantiSection = () => (
   </section>
 );
 
-// --- NEW: Latest News / Instagram Feed Section ---
-
-const LatestNewsSection = () => (
-  <section className="py-24 bg-white" aria-label="Aktuelt fra byggepladsen">
+const InstagramFeed = () => (
+  <section className="py-24 bg-white" aria-label="Billeder fra caféen">
     <div className="container mx-auto px-4 text-stone">
       <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
         <div>
           <Badge variant="outline" className="mb-4 uppercase tracking-[0.2em] text-stone/60 border-stone/20 py-1.5 px-4 font-mono text-[10px]">
-            Direkte fra hverdagen
+            Hverdagsbilleder
           </Badge>
-          <h2 className="text-4xl md:text-5xl mb-4 font-serif">Fra <span className="italic clay-accent">byggepladsen</span></h2>
-          <p className="text-lg text-stone/60 font-light">Følg med i vores hverdag og se hvad vi arbejder på lige nu.</p>
+          <h2 className="text-4xl md:text-5xl mb-4 font-serif">Stemning fra <span className="italic clay-accent">kaffebaren</span></h2>
+          <p className="text-lg text-stone/60 font-light">Kom indenfor på Jyllingevej og oplev den gode kaffestemning.</p>
         </div>
         <a 
           href="https://instagram.com" 
@@ -514,20 +715,31 @@ const LatestNewsSection = () => (
           Følg os på Instagram <Instagram className="w-4 h-4" aria-hidden="true" />
         </a>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {[
-          "/masonry_details_1779033315706.png",
-          "/team_brothers_1779033683246.png",
-          "/bathroom_tiles_1779033708112.png",
-          "/outdoor_paving_1779033721786.png"
-        ].map((img, i) => (
-          <div key={i} className="aspect-square relative group overflow-hidden bg-stone/5">
-            <img src={img} alt={`Billede fra byggepladsen ${i+1}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" width={400} height={400} />
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <Instagram className="w-8 h-8 text-white" aria-hidden="true" />
+          "/images/pernilles_kaffebar/IMG_8745.jpg",
+          "/images/pernilles_kaffebar/IMG_8766.jpg",
+          "/images/pernilles_kaffebar/IMG_8777.jpg",
+          "/images/pernilles_kaffebar/IMG_8790.jpg",
+          "/images/pernilles_kaffebar/IMG_8758.jpg",
+          "/images/pernilles_kaffebar/IMG_8755.jpg"
+        ].map((img, i) => {
+          let altText = "Billede fra kaffebaren";
+          if (img.includes("IMG_8745")) altText = "Pernille's Kaffebar skilt";
+          if (img.includes("IMG_8766")) altText = "Danmarks Ældste Kaffebar skilt fra 1927";
+          if (img.includes("IMG_8777")) altText = "Klassisk smørrebrød med sprødstegt fiskefilet";
+          if (img.includes("IMG_8790")) altText = "Luksus smørrebrød med fiskefilet og rejer";
+          if (img.includes("IMG_8758")) altText = "Traditionelle lune frikadeller";
+          if (img.includes("IMG_8755")) altText = "Hyggelig stemning indenfor i kaffebaren";
+          return (
+            <div key={i} className="aspect-square relative group overflow-hidden bg-stone/5 border border-stone/10">
+              <img src={img} alt={altText} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" width={400} height={400} />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <Instagram className="w-8 h-8 text-white" aria-hidden="true" />
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>
@@ -538,43 +750,43 @@ const Footer = () => (
     <div className="container mx-auto px-4">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
         <div className="md:col-span-2">
-          <Link to="/" className="text-3xl font-serif mb-8 block group" aria-label="Banh & Banh — Gå til forsiden">
-            Banh <span className="clay-accent">&</span> Banh
+          <Link to="/" className="text-3xl font-serif mb-8 block group font-bold" aria-label="Pernille's Kaffebar — Gå til forsiden">
+            Pernille's <span className="clay-accent">Kaffebar</span>
           </Link>
           <p className="text-stone/60 text-lg mb-8 max-w-sm font-light">
-            Grundlagt på kærlighed til faget og respekt for kunden. Vi leverer håndværk, der holder.
+            Hyggelig kaffebar og smørrebrødshus med kvalitet og god stemning på Jyllingevej 16 i Islev.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-clay-accent transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Følg os på Instagram"><Instagram className="w-6 h-6 shrink-0" aria-hidden="true" /></a>
-            <a href="#" className="hover:text-clay-accent transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Følg os på Facebook"><Facebook className="w-6 h-6 shrink-0" aria-hidden="true" /></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-clay-accent transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Følg os på Instagram"><Instagram className="w-6 h-6 shrink-0" aria-hidden="true" /></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-clay-accent transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Følg os på Facebook"><Facebook className="w-6 h-6 shrink-0" aria-hidden="true" /></a>
           </div>
         </div>
         
         <div>
-          <h4 className="text-xs uppercase tracking-[0.2em] font-mono text-stone/40 mb-8">Kontakt</h4>
+          <h4 className="text-xs uppercase tracking-[0.2em] font-mono text-stone/40 mb-8 font-bold">Kontakt</h4>
           <ul className="space-y-4 font-light">
-            <li className="flex items-center gap-3 text-lg"><Phone className="w-4 h-4 text-clay-accent" /> +45 12 34 56 78</li>
-            <li className="flex items-center gap-3 text-lg"><Mail className="w-4 h-4 text-clay-accent" /> hej@banhbanh.dk</li>
+            <li className="flex items-center gap-3 text-lg"><Phone className="w-4 h-4 text-clay-accent" /> +45 38 19 38 04</li>
+            <li className="flex items-center gap-3 text-lg"><Mail className="w-4 h-4 text-clay-accent" /> hej@pernilleskaffebar.dk</li>
             <li className="flex items-start gap-3 text-lg">
               <MapPin className="w-4 h-4 text-clay-accent mt-2 shrink-0" /> 
-              <span>Værkstedsvænget 12<br />2100 København Ø</span>
+              <span>Jyllingevej 16<br />2720 Vanløse / København</span>
             </li>
           </ul>
         </div>
         
         <div>
-          <h4 className="text-xs uppercase tracking-[0.2em] font-mono text-stone/40 mb-8">Links</h4>
+          <h4 className="text-xs uppercase tracking-[0.2em] font-mono text-stone/40 mb-8 font-bold">Genveje</h4>
           <ul className="space-y-4 font-light">
-            <li><Link to="/projekter" className="text-lg hover:text-clay-accent transition-colors">Referenceprojekter</Link></li>
-            <li><Link to="/services" className="text-lg hover:text-clay-accent transition-colors">Vores Services</Link></li>
-            <li><Link to="/om-os" className="text-lg hover:text-clay-accent transition-colors">Vores Historie</Link></li>
-            <li><Link to="/kontakt" className="text-lg hover:text-clay-accent transition-colors">Få et tilbud</Link></li>
+            <li><Link to="/menu" className="text-lg hover:text-clay-accent transition-colors">Menukort</Link></li>
+            <li><Link to="/galleri" className="text-lg hover:text-clay-accent transition-colors">Galleri & Omtale</Link></li>
+            <li><Link to="/om-os" className="text-lg hover:text-clay-accent transition-colors">Om Kaffebaren</Link></li>
+            <li><Link to="/kontakt" className="text-lg hover:text-clay-accent transition-colors">Find Vej</Link></li>
           </ul>
         </div>
       </div>
       
       <div className="pt-8 border-t border-stone/10 flex flex-col md:flex-row justify-between items-center gap-4 text-stone/40 text-xs font-mono">
-        <p>© 2024 Banh & Banh ApS. CVR: 12345678</p>
+        <p>© 2026 Pernille's Kaffebar ApS. CVR: 98765432</p>
         <div className="flex gap-8">
           <a href="#" className="hover:text-stone transition-colors underline-offset-4 underline decoration-stone/20">Handelsbetingelser</a>
           <a href="#" className="hover:text-stone transition-colors underline-offset-4 underline decoration-stone/20">Privatlivspolitik</a>
@@ -590,8 +802,8 @@ const cn = (...classes: (string | undefined | null | false)[]) => classes.filter
 
 const navItems = [
   { name: "Forside", href: "/" },
-  { name: "Projekter", href: "/projekter" },
-  { name: "Services", href: "/services" },
+  { name: "Menukort", href: "/menu" },
+  { name: "Galleri", href: "/galleri" },
   { name: "Om os", href: "/om-os" },
   { name: "Kontakt", href: "/kontakt" },
 ];
@@ -650,7 +862,7 @@ const collapsedIconVariants = {
         delay: 0.15,
       }
     },
-}
+};
 
 const MotionLink = motion.create(Link);
 
@@ -701,7 +913,7 @@ export function AnimatedNavFramer() {
           variants={logoVariants}
           className="flex-shrink-0 flex items-center font-semibold pl-4 pr-2"
         >
-          <Navigation className="h-5 w-5 text-clay-accent" />
+          <Coffee className="h-5 w-5 text-clay-accent" />
         </motion.div>
         
         <motion.div
@@ -719,7 +931,7 @@ export function AnimatedNavFramer() {
                 variants={itemVariants}
                 onClick={(e) => e.stopPropagation()}
                 className={cn(
-                  "text-xs uppercase tracking-widest font-medium transition-colors px-2 py-1",
+                  "text-xs uppercase tracking-widest font-semibold transition-colors px-2 py-1",
                   isActive ? "text-clay-accent" : "text-stone/60 hover:text-stone"
                 )}
               >
@@ -748,7 +960,6 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const isHome = location.pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -787,28 +998,25 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               </button>
             </div>
             <nav className="flex flex-col gap-8" aria-label="Mobilnavigation">
-              {['Projekter', 'Services', 'Om os', 'Kontakt'].map((item) => (
-                <Link 
-                  key={item} 
-                  to={`/${item.toLowerCase().replace(/ /g, '-')}`}
-                  className="text-5xl font-serif text-stone hover:text-clay-accent transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item}
-                </Link>
-              ))}
+              {['Menukort', 'Galleri', 'Om os', 'Kontakt'].map((item) => {
+                const linkPath = item === 'Menukort' ? '/menu' : (item === 'Galleri' ? '/galleri' : `/${item.toLowerCase().replace(/ /g, '-')}`);
+                return (
+                  <Link 
+                    key={item} 
+                    to={linkPath}
+                    className="text-5xl font-serif text-stone hover:text-clay-accent transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item}
+                  </Link>
+                );
+              })}
             </nav>
-            <div className="mt-auto pt-12 border-t border-stone/10">
-              <p className="text-xl mb-6 italic font-serif text-stone">Lad os tale om dit projekt</p>
-              <Button size="lg" className="w-full bg-clay-accent h-20 min-h-[44px] rounded-none text-xl uppercase tracking-widest text-white">
-                Ring til os nu
-              </Button>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <main id="main-content" className="flex-grow" role="main">
+      <main id="main-content" className="flex-grow animate-fade-in" role="main">
         {children}
       </main>
       
@@ -825,58 +1033,61 @@ const HomePage = () => (
     animate={{ opacity: 1 }}
     transition={{ duration: 0.6 }}
   >
-    {/* 1. HOOK — First impression */}
+    {/* 1. HERO — First impression */}
     <Hero />
     
     {/* 2. TRUST — Instant credibility */}
     <TrustMetrics />
     
-    {/* 3. STORY — Why us (emotional connection) */}
-    <HistorySection />
+    {/* 3. POPULAR FAVORITES — High value menu items */}
+    <PopularFavorites />
     
-    {/* 4. SERVICES — What we do */}
-    <ServicesList />
-    
-    {/* 5. PROOF — Show, don't tell */}
-    <ReferenceProjects />
-    
-    {/* 6. SOCIAL PROOF — What others say (NEW) */}
-    <Testimonials />
-    
-    {/* 7. PRICING — Transparency builds trust */}
+    {/* 4. PRICING COMBINATIONS — Popular deals */}
     <PricingTable />
     
-    {/* 8. PROCESS — How we work (NEW) */}
-    <ProcessSection />
+    {/* 5. HISTORY — Din lokale kaffebar på Islev */}
+    <HistorySection />
+
+    {/* 6. FULL MENU SHORTCUT */}
+    <MenuCategoryList />
     
-    {/* 9. GUARANTEE — Remove final objections (NEW) */}
-    <BygGarantiSection />
+    {/* 7. SOCIAL PROOF — Google Reviews */}
+    <Testimonials />
     
-    {/* 10. GEOGRAPHY — Local relevance */}
+    {/* 8. PROCESS — How we make coffee and food */}
+    <HowWeWork />
+    
+    {/* 9. SMILEY ORG — Sanitation and security */}
+    <SmileySection />
+    
+    {/* 10. GEOGRAPHY — Area covered */}
     <AreasCovered />
     
-    {/* 11. NEWS — Freshness and activity */}
-    <LatestNewsSection />
+    {/* 11. INSTAGRAM FEED */}
+    <InstagramFeed />
     
-    {/* 12. FINAL CTA — Convert */}
-    <section className="py-40 bg-sand text-center text-stone" aria-label="Kontakt os">
+    {/* 12. FINAL CTA */}
+    <section className="py-40 bg-sand text-center text-stone border-t border-stone/10" aria-label="Besøg Os">
       <div className="container mx-auto px-4 max-w-3xl">
-        <h2 className="text-5xl md:text-7xl mb-8 font-serif leading-tight">Klar til at starte din <span className="italic">forvandling?</span></h2>
-        <p className="text-xl text-stone/60 mb-12 font-light">Vi besvarer alle henvendelser indenfor 24 timer. Det er gratis, det er uforpligtende, og det er professionelt.</p>
-        <Button size="lg" className="bg-stone text-white hover:bg-stone/90 text-lg px-12 h-20 min-h-[44px] rounded-none w-full md:w-auto uppercase tracking-[0.2em]">
-          Få et hurtigt tilbud nu
-        </Button>
+        <h2 className="text-5xl md:text-7xl mb-8 font-serif leading-tight">Trænger du til en <span className="italic text-clay-accent">pause?</span></h2>
+        <p className="text-xl text-stone/60 mb-12 font-light">Kom forbi Jyllingevej 16 og mærk den hyggelige stemning. Vi glæder os til at brygge din kaffe.</p>
+        <Link to="/kontakt">
+          <Button id="final-cta-btn" size="lg" className="bg-stone text-white hover:bg-stone/90 text-lg px-12 h-20 min-h-[44px] rounded-none w-full md:w-auto uppercase tracking-[0.2em] font-semibold">
+            Find vej til kaffebaren
+          </Button>
+        </Link>
       </div>
     </section>
   </motion.div>
 );
 
 // --- Page Layout Template ---
+
 const PageHeader = ({ title, subtitle }: { title: string, subtitle: string }) => (
   <div className="relative pt-48 pb-32 border-b border-stone/10 text-center bg-stone overflow-hidden">
     <div className="absolute inset-0 z-0">
-      <img src="/masonry_header_bg_1779033302933.png" alt="" className="w-full h-full object-cover opacity-20" aria-hidden="true" loading="lazy" />
-      <div className="absolute inset-0 bg-stone/90 mix-blend-multiply"></div>
+      <img src="/coffee_beans_bg.png" alt="" className="w-full h-full object-cover opacity-20" aria-hidden="true" loading="lazy" />
+      <div className="absolute inset-0 bg-stone/85 mix-blend-multiply"></div>
     </div>
     <div className="container mx-auto px-4 max-w-3xl relative z-10 text-white">
       <Badge variant="outline" className="mb-8 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">Underside / {title}</Badge>
@@ -888,28 +1099,29 @@ const PageHeader = ({ title, subtitle }: { title: string, subtitle: string }) =>
 
 // --- Full Pages ---
 
-const ServicesPage = () => (
+const MenuPage = () => (
   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-    <PageHeader title="Vores Services" subtitle="Fra små reparationer til totalrenovering – vi løser opgaven med samme faglige stolthed og grundighed." />
-    <ServicesList />
+    <PageHeader title="Menukort" subtitle="Altid friskbrygget kaffe, lækkert traditionelt smørrebrød og friske croissanter." />
+    <MenuCategoryList />
     <PricingTable />
-    <ProcessSection />
+    <HowWeWork />
   </motion.div>
 );
 
-const ProjectsPage = () => (
+const GalleryPage = () => (
   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-    <PageHeader title="Referenceprojekter" subtitle="Vi er kun så gode som vores seneste byggeprojekt. Gå på opdagelse i vores referencer og bliv inspireret." />
-    <ReferenceProjects />
+    <PageHeader title="Galleri & Omtale" subtitle="Se billeder fra vores kaffebar og læs hvad vores dejlige gæster siger om os." />
+    <InstagramFeed />
     <Testimonials />
+    <SmileySection />
   </motion.div>
 );
 
 const AboutPage = () => (
   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-    <PageHeader title="Hvem er Banh & Banh?" subtitle="Mød brødrene bag murerfirmaet, der arbejder målrettet for at bringe stoltheden og den personlige kontakt tilbage til faget." />
+    <PageHeader title="Om Kaffebaren" subtitle="Læs historien om Pernille's Kaffebar, som startede i 2020 med en passion for kaffe og smørrebrød." />
     <HistorySection />
-    <BygGarantiSection />
+    <SmileySection />
   </motion.div>
 );
 
@@ -917,12 +1129,13 @@ const ContactPage = () => (
   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="pt-40 pb-32 container mx-auto px-4 text-stone">
     <div className="max-w-6xl mx-auto">
       <Badge variant="outline" className="mb-8 uppercase tracking-[0.2em] text-clay-accent border-clay-accent/30 py-1.5 px-4 font-mono text-[10px]">Kontakt Os</Badge>
-      <h1 className="text-5xl md:text-7xl mb-6 font-serif">Få et <span className="italic clay-accent">uforpligtende</span> tilbud</h1>
-      <p className="text-xl text-stone/60 font-light mb-16 max-w-2xl">Beskriv din opgave kort, og vi vender tilbage med et overslag eller et tidspunkt for besigtigelse indenfor 24 timer.</p>
+      <h1 className="text-5xl md:text-7xl mb-6 font-serif font-bold">Planlæg dit <span className="italic clay-accent">besøg</span></h1>
+      <p className="text-xl text-stone/60 font-light mb-16 max-w-2xl">Vi glæder os til at byde dig velkommen på Jyllingevej 16. Har du spørgsmål eller ønsker du at bestille smørrebrød ud af huset, kan du kontakte os her.</p>
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
         {/* Form */}
         <div className="bg-sand/30 p-8 md:p-12 border border-stone/10">
+          <h2 className="text-2xl font-serif mb-6 font-bold">Skriv en besked</h2>
           <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
@@ -939,11 +1152,11 @@ const ContactPage = () => (
               <input id="email" type="email" required className="w-full bg-white border border-stone/20 p-4 min-h-[44px] focus:outline-none focus:border-clay-accent transition-colors" />
             </div>
             <div className="space-y-2">
-              <label htmlFor="opgave" className="text-sm font-mono uppercase tracking-widest text-stone/70">Beskriv opgaven *</label>
-              <textarea id="opgave" required rows={5} className="w-full bg-white border border-stone/20 p-4 min-h-[44px] focus:outline-none focus:border-clay-accent transition-colors"></textarea>
+              <label htmlFor="besked" className="text-sm font-mono uppercase tracking-widest text-stone/70">Spørgsmål eller bestilling *</label>
+              <textarea id="besked" required rows={5} className="w-full bg-white border border-stone/20 p-4 min-h-[44px] focus:outline-none focus:border-clay-accent transition-colors" placeholder="F.eks. Jeg vil gerne bestille 10 stk smørrebrød til fredag kl. 11.30..."></textarea>
             </div>
-            <Button type="submit" size="lg" className="w-full bg-stone text-white rounded-none h-16 uppercase tracking-[0.2em] hover:bg-stone/90 transition-colors">
-              Send Forespørgsel
+            <Button id="contact-submit-btn" type="submit" size="lg" className="w-full bg-stone text-white hover:bg-stone/90 rounded-none h-16 uppercase tracking-[0.2em] transition-colors font-semibold">
+              Send Besked
             </Button>
           </form>
         </div>
@@ -952,37 +1165,36 @@ const ContactPage = () => (
         <div className="space-y-12">
           <div className="relative h-64 md:h-80 w-full overflow-hidden border border-stone/10">
             <img 
-              src="/modern_facade_1779033331313.png" 
-              alt="Moderne murstensfacade" 
+              src="/cafe_hero_bg.png" 
+              alt="Pernille's Kaffebar hyggelig atmosfære indenfor" 
               className="w-full h-full object-cover" 
               loading="lazy" 
             />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-2xl font-serif mb-6">Direkte kontakt</h3>
+              <h3 className="text-2xl font-serif mb-6 font-bold">Direkte</h3>
               <ul className="space-y-6 font-light">
                 <li className="flex items-center gap-4 text-lg">
                   <div className="w-10 h-10 bg-sand flex items-center justify-center shrink-0 rounded-full" aria-hidden="true"><Phone className="w-4 h-4 text-clay-accent" /></div>
                   <div>
-                    <p className="text-xs text-stone/50 font-mono uppercase tracking-widest mb-1">Telefon</p>
-                    <p>+45 12 34 56 78</p>
+                    <p className="text-xs text-stone/50 font-mono uppercase tracking-widest mb-1 font-bold">Telefon</p>
+                    <p>+45 38 19 38 04</p>
                   </div>
                 </li>
                 <li className="flex items-center gap-4 text-lg">
                   <div className="w-10 h-10 bg-sand flex items-center justify-center shrink-0 rounded-full" aria-hidden="true"><Mail className="w-4 h-4 text-clay-accent" /></div>
                   <div>
-                    <p className="text-xs text-stone/50 font-mono uppercase tracking-widest mb-1">Email</p>
-                    <p>hej@banhbanh.dk</p>
+                    <p className="text-xs text-stone/50 font-mono uppercase tracking-widest mb-1 font-bold">Email</p>
+                    <p>hej@pernilleskaffebar.dk</p>
                   </div>
                 </li>
               </ul>
             </div>
             <div>
-              <h4 className="font-serif text-xl mb-4">Åbningstider</h4>
-              <div className="flex justify-between py-2 border-b border-stone/10 font-light text-stone/80 text-sm"><span>Man-Tor</span><span>07:00 - 16:00</span></div>
-              <div className="flex justify-between py-2 border-b border-stone/10 font-light text-stone/80 text-sm"><span>Fredag</span><span>07:00 - 14:00</span></div>
-              <div className="flex justify-between py-2 font-light text-stone/80 text-sm"><span>Weekend</span><span>Lukket</span></div>
+              <h4 className="font-serif text-xl mb-4 font-bold">Åbningstider</h4>
+              <div className="flex justify-between py-2 border-b border-stone/10 font-light text-stone/80 text-sm"><span>Man-Fre</span><span>06:00 - 14:00</span></div>
+              <div className="flex justify-between py-2 font-light text-stone/80 text-sm"><span>Lør-Søn & Helligdage</span><span>Lukket</span></div>
             </div>
           </div>
         </div>
@@ -1008,8 +1220,8 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/projekter" element={<ProjectsPage />} />
-          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/menu" element={<MenuPage />} />
+          <Route path="/galleri" element={<GalleryPage />} />
           <Route path="/om-os" element={<AboutPage />} />
           <Route path="/kontakt" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
@@ -1018,4 +1230,3 @@ export default function App() {
     </Router>
   );
 }
-

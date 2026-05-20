@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvar er åbningstiderne hos Pernille's Kaffebar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pernille's Kaffebar har åbent mandag til fredag fra kl. 06.00 til 14.00. Lørdag, søndag og helligdage holder vi lukket."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvor ligger Pernille's Kaffebar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vi er beliggende på Jyllingevej 16, 2720 Vanløse / København, tæt på Islev."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan man bestille smørrebrød ud af huset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, vi leverer og klargør gerne smørrebrød ud af huset til møder, frokostordninger og selskaber. Ring direkte til os på +45 38 19 38 04 eller send en mail på hej@pernilleskaffebar.dk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Har I gratis WiFi i caféen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, vi tilbyder gratis hurtigt WiFi til alle vores café-gæster, hvilket gør kaffebaren perfekt til kaffemøder og arbejde."
+      }
+    }
+  ]
+}

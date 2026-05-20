@@ -1,0 +1,10 @@
+# Pernille's Kaffebar
+
+> Pernille's Kaffebar på Jyllingevej 16 i Islev serverer fantastisk kaffe, frisksmurt traditionelt smørrebrød og lækkert bagværk i en hyggelig og uformel atmosfære.
+
+## Kernesider
+- [Forside](https://pernilleskaffebar.dk/): Velkommen, overblik over kaffebaren, populære favoritter og kundetilfredshed.
+- [Menukort](https://pernilleskaffebar.dk/menu): Fuld menu med priser på kaffedrikke, traditionelt smørrebrød (Roastbeef, Røget Laks, Rejer) og søde sager.
+- [Galleri & Omtale](https://pernilleskaffebar.dk/galleri): Billeder fra caféen, stemning, anmeldelser og fødevarestyrelsens smiley-ordning.
+- [Om os](https://pernilleskaffebar.dk/om-os): Historien bag Pernille's Kaffebar (etableret 2020) og vores fokus på hygiejne og kvalitet.
+- [Kontakt](https://pernilleskaffebar.dk/kontakt): Åbningstider (Man-Fre 6.00 - 14.00), adresse (Jyllingevej 16, Islev/Vanløse), telefonnummer og kontaktformular.

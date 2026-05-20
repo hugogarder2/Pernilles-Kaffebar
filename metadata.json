@@ -1,6 +1,6 @@
 {
-  "name": "Murerfirma Banh & Banh",
-  "description": "En personlig og gennemsigtig murerhjemmeside med fokus på kvalitetshåndværk, faste priser og ægte kundeanmeldelser.",
+  "name": "Pernille's Kaffebar",
+  "description": "Hyggelig kaffebar og smørrebrødshus med kvalitet og god stemning på Jyllingevej 16 i Islev.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
